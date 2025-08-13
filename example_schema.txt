@@ -1,0 +1,35 @@
+SafetyManagement(安全管理): EntityType
+	properties:
+		description(描述): Text
+		name(名称): Text
+		riskPreventionMeasures(风险预防措施): Text
+		safetyStandards(安全标准): Text
+	relations:
+		appliedTo(应用于): TunnelConstruction
+		implementedAt(实施于): ConstructionSite
+		managedBy(由...管理): SafetyOfficer
+		monitoredby(由谁监督): SafetySupervisor
+		supports(支持): ConstructionTeam
+
+TunnelConstruction(隧道建设): EntityType
+	properties:
+		projectName(项目名称): Text
+		location(位置): Text
+		startDate(开始日期): Date
+		endDate(结束日期): Date
+		budget(预算): Number
+	relations:
+		manages(管理): ConstructionTeam
+		requires(需要): SafetyManagement
+		locatedAt(位于): ConstructionSite
+
+ConstructionSite(建设工地): EntityType
+	properties:
+		siteName(工地名称): Text
+		address(地址): Text
+		area(面积): Number
+		environmentalConditions(环境条件): Text
+	relations:
+		hosts(承载): TunnelConstruction
+		has(拥有): SafetyManagement
+		supervised(监督): SafetySupervisor
