@@ -9,6 +9,8 @@
 - 📊 **统计分析** - 显示每个实体和属性的匹配次数统计
 - 🔍 **智能匹配** - 支持不区分大小写的关键字匹配
 - 📱 **响应式设计** - 适配不同屏幕尺寸的现代化界面
+- 🛠️ **调试支持** - 提供控制台日志输出，便于调试schema解析过程
+- 📝 **示例文件** - 内置示例文件，便于快速上手体验
 
 ## 安装要求
 
@@ -71,13 +73,24 @@ SafetyManagement:
 - **左侧面板**：显示解析出的实体和属性列表
 - **右侧面板**：显示标记后的文档内容和统计信息
 
+### 4. 使用示例文件
+
+项目提供了示例文件供快速体验：
+- `example_schema.txt` - 示例schema定义文件
+- `example_document.md` - 示例源文档文件
+
+可以直接上传这些文件来测试应用功能。
+
 ## 项目结构
 
 ```
 mark-doc-entity/
 ├── app.py              # 主应用文件
 ├── pyproject.toml      # Poetry配置文件
+├── poetry.lock         # Poetry锁定文件
 ├── README.md           # 项目说明文档
+├── example_schema.txt  # 示例schema文件
+├── example_document.md # 示例文档文件
 └── .gitignore          # Git忽略文件
 ```
 
