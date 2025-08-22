@@ -220,6 +220,79 @@ def main():
                 tab1, tab2, tab3 = st.tabs(["🎨 标记后的文档内容", "📊 关键字匹配统计", "📋 Schema解析结果"])
                 
                 with tab1:
+                    # 添加下载按钮
+                    col1, col2 = st.columns([1, 4])
+                    with col1:
+                        # 创建完整的HTML文档
+                        html_content = f"""
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标记后的文档 - {doc_file.name}</title>
+    <style>
+        body {{
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            background-color: #fafafa;
+            color: #333;
+        }}
+        .container {{
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }}
+        .header {{
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }}
+        .content {{
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }}
+        .footer {{
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 标记后的文档</h1>
+            <p>源文件: {doc_file.name}</p>
+        </div>
+        <div class="content">
+{highlighted_text}
+        </div>
+        <div class="footer">
+            <p>由 OpenSPG Schema实体标记工具 生成</p>
+        </div>
+    </div>
+</body>
+</html>
+                        """
+                        
+                        st.download_button(
+                            label="📥 下载HTML文件",
+                            data=html_content,
+                            file_name=f"marked_{doc_file.name.rsplit('.', 1)[0]}.html",
+                            mime="text/html",
+                            help="下载标记后的文档为HTML格式"
+                        )
+                    
+                    # 显示标记后的内容
                     st.markdown(
                         f'<div style="height: 80vh; overflow-y: auto; padding: 20px; border: 1px solid #ddd; border-radius: 5px; background-color: #fafafa; width: 100%;">{highlighted_text}</div>',
                         unsafe_allow_html=True
